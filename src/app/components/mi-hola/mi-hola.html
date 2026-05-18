@@ -1,0 +1,42 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      
+      <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+          <h5 class="card-title mb-0">
+            Registro de Usuario
+          </h5>
+        </div>
+
+        <div class="card-body p-4">
+          <form (submit)="$event.preventDefault()">
+            <div class="mb-4">
+              <label for="inputNombre" class="form-label fw-bold text-secondary">Nombre Completo</label>
+              <div class="input-group">
+                <input type="text" id="inputNombre" class="form-control" placeholder="Ej: Armando" [(ngModel)]="nombre" name="nombreUsuario">
+              </div>
+              <div class="form-text">Por favor, ingresa tu nombre tal como aparece en tu credencial.</div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-primary btn-lg shadow-sm" (click)="aceptar()">Guardar Información</button>
+              <button type="reset" class="btn btn-outline-secondary btn-sm border-0" (click)="nombre = ''">Limpiar formulario</button>
+            </div>
+
+            @if (nombre) {
+              <div class="mt-3 text-center animate__animated animate__fadeIn">
+                <h4>Hola: {{ nombre }}</h4>
+              </div>
+            }
+
+            <div class="mt-2">
+              <small class="text-muted">Escribiendo: <strong>{{ nombre }}</strong></small>
+            </div>
+          </form> <!-- El formulario ahora cierra correctamente después de todo el contenido -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <h2>Panel Principal</h2>
+  <hr>
+  
+  <div class="d-flex gap-3">
+    <!-- El selector correcto es app-tarjeta -->
+    <app-tarjeta 
+      [titulo]="miTarjeta1.titulo" 
+      [contenido]="miTarjeta1.contenido" 
+      [boton]="miTarjeta1.boton"
+      (myVarOutput)="eventoRecibido($event)">
+    </app-tarjeta>
+
+    <app-tarjeta 
+      [titulo]="miTarjeta2.titulo" 
+      [contenido]="miTarjeta2.contenido" 
+      [boton]="miTarjeta2.boton"
+      (myVarOutput)="eventoRecibido($event)">
+    </app-tarjeta>
+  </div>
+</div>
